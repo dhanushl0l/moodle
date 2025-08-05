@@ -32,10 +32,7 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg && \
         opcache \
         mbstring
 
-RUN git clone --branch MOODLE_500_STABLE --depth 1 https://github.com/moodle/moodle.git /var/www/html && \
-    rm -rf /var/www/html/.git
-
-COPY ./config.php /var/www/html/moodle/config.php
+COPY ./moodle /var/www/html/
 
 # PHP settings
 RUN { \
